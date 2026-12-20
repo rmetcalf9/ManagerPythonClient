@@ -101,3 +101,52 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
             raise Exception(f"Error getting {apiPath} ({response.status_code} - {response.text})")
         data = json.loads(response.text)
         return data
+
+    def create_profit_and_loss_statement(
+        self,
+        from_date,
+        to_date,
+        title,
+        accounting_method=0,
+        description=None,
+        footer=None,
+        account_codes=False,
+        exclude_zero_balances=False,
+        column_name=None,
+        division=None
+    ):
+        apiPath = "/profit-and-loss-statement"
+
+        payload = {
+            "business": self.business_name,
+            "value": {
+                "title": title,
+                "description": description,
+                "periods": [
+                    {
+                        "fromDate": from_date,
+                        "toDate": to_date,
+                        "division": division,
+                        "columnName": column_name
+                    }
+                ],
+                "accountingMethod": accounting_method,
+                "footer": footer,
+                "accountCodes": account_codes,
+                "excludeZeroBalances": exclude_zero_balances
+            }
+        }
+
+        response = self.sendPostRequest(
+            url=apiPath,
+            loginSession=None,
+            data=payload
+        )
+
+        if response.status_code != 200:
+            raise Exception(
+                f"Error creating {apiPath} "
+                f"({response.status_code} - {response.text})"
+            )
+
+        return json.loads(response.text)
