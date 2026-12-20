@@ -143,7 +143,7 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
         response = self.sendPostRequest(
             url=apiPath,
             loginSession=None,
-            data=payload,
+            data=json.dumps(payload),
             injectHeadersFn=injectHeadersFn
         )
 
