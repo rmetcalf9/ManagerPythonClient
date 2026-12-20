@@ -214,3 +214,56 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
             )
 
         return json.loads(response.text)
+
+    def create_trial_balance(
+        self,
+        periods,
+        title,
+        description,
+        accounting_method=0,
+        account_codes=False,
+        exclude_zero_balances=False,
+        custom_theme=False,
+        custom_theme_id=None
+    ):
+        apiPath = "/trial-balance"
+
+        payload = {
+            "business": self.business_name,
+            "value": {
+                "title": title,
+                "description": description,
+                "periods": [
+                    {
+                        "fromDate": from_date,
+                        "toDate": to_date,
+                        "division": division,
+                        "columnName": column_name
+                    }
+                    for from_date, to_date, division, column_name in periods
+                ],
+                "accountingMethod": accounting_method,
+                "accountCodes": account_codes,
+                "excludeZeroBalances": exclude_zero_balances,
+                "customTheme": custom_theme,
+                "customThemeId": custom_theme_id
+            }
+        }
+
+        def injectHeadersFn(headers):
+            headers["Content-Type"] = "application/json"
+
+        response = self.sendPostRequest(
+            url=apiPath,
+            loginSession=None,
+            data=json.dumps(payload),
+            injectHeadersFn=injectHeadersFn
+        )
+
+        if response.status_code != 200:
+            raise Exception(
+                f"Error creating {apiPath} "
+                f"({response.status_code} - {response.text})"
+            )
+
+        return json.loads(response.text)
