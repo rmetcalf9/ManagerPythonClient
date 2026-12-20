@@ -107,11 +107,11 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
         from_date,
         to_date,
         title,
+        description,
         accounting_method=0,
-        description=None,
         footer=None,
         account_codes=False,
-        exclude_zero_balances=False,
+        exclude_zero_balances=True,
         column_name=None,
         division=None
     ):
@@ -134,6 +134,66 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
                 "footer": footer,
                 "accountCodes": account_codes,
                 "excludeZeroBalances": exclude_zero_balances
+            }
+        }
+
+        def injectHeadersFn(headers):
+            headers["Content-Type"] = "application/json"
+
+        response = self.sendPostRequest(
+            url=apiPath,
+            loginSession=None,
+            data=json.dumps(payload),
+            injectHeadersFn=injectHeadersFn
+        )
+
+        if response.status_code != 200:
+            raise Exception(
+                f"Error creating {apiPath} "
+                f"({response.status_code} - {response.text})"
+            )
+
+        return json.loads(response.text)
+
+    def create_balance_sheet(
+        self,
+        periods,
+        title,
+        description,
+        accounting_method=0,
+        footer=None,
+        account_codes=False,
+        exclude_zero_balances=True,
+        rounding=None,
+        layout=None,
+        groups_to_collapse=None,
+        custom_theme=False,
+        custom_theme_id=None
+    ):
+        apiPath = "/balance-sheet"
+
+        payload = {
+            "business": self.business_name,
+            "value": {
+                "title": title,
+                "description": description,
+                "periods": [
+                    {
+                        "date": date,
+                        "division": division,
+                        "columnName": column_name
+                    }
+                    for date, division, column_name in periods
+                ],
+                "accountingMethod": accounting_method,
+                "rounding": rounding,
+                "layout": layout,
+                "groupsToCollapse": groups_to_collapse,
+                "footer": footer,
+                "accountCodes": account_codes,
+                "excludeZeroBalances": exclude_zero_balances,
+                "customTheme": custom_theme,
+                "customThemeId": custom_theme_id
             }
         }
 
