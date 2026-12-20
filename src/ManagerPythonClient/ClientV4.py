@@ -164,8 +164,8 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
         footer=None,
         account_codes=False,
         exclude_zero_balances=True,
-        rounding=None,
-        layout=None,
+        rounding=0,
+        layout=0,
         groups_to_collapse=None,
         custom_theme=False,
         custom_theme_id=None
