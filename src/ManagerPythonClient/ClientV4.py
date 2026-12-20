@@ -137,10 +137,14 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
             }
         }
 
+        def injectHeadersFn(headers):
+            headers["Content-Type"] = "application/json"
+
         response = self.sendPostRequest(
             url=apiPath,
             loginSession=None,
-            data=payload
+            data=payload,
+            injectHeadersFn=injectHeadersFn
         )
 
         if response.status_code != 200:
