@@ -165,6 +165,8 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
         footer=None,
         account_codes=False,
         exclude_zero_balances=True,
+        rounding=0,
+        groups_to_collapse=None
     ):
         apiPath = "/profit-and-loss-statement"
 
@@ -186,7 +188,9 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
                 "accountingMethod": accounting_method,
                 "footer": footer,
                 "accountCodes": account_codes,
-                "excludeZeroBalances": exclude_zero_balances
+                "excludeZeroBalances": exclude_zero_balances,
+                "rounding": rounding,
+                "groups_to_collapse": groups_to_collapse
             }
         }
 
