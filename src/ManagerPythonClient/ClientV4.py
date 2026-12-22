@@ -291,6 +291,8 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
         custom_theme_id=None
     ):
         apiPath = "/balance-sheet"
+        if not isinstance(periods, list) or not all(isinstance(period, dict) for period in periods):
+            raise ValueError("periods must be a list of dict")
 
         payload = {
             "business": self.business_name,
@@ -300,11 +302,11 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
                 "description": description,
                 "periods": [
                     {
-                        "date": date,
-                        "division": division,
-                        "columnName": column_name
+                        "date": period.get("date"),
+                        "division": period.get("division"),
+                        "columnName": period.get("columnName")
                     }
-                    for date, division, column_name in periods
+                    for period in periods
                 ],
                 "accountingMethod": accounting_method,
                 "rounding": rounding,
