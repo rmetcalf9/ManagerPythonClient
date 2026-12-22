@@ -169,8 +169,8 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
         groups_to_collapse=None
     ):
         apiPath = "/profit-and-loss-statement"
-        if not isinstance(periods, dict):
-            raise ValueError("periods must be a dict")
+        if not isinstance(periods, list) or not all(isinstance(period, dict) for period in periods):
+            raise ValueError("periods must be a list of dict")
 
         payload = {
             "business": self.business_name,
