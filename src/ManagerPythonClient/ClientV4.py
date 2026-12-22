@@ -158,16 +158,13 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
     def update_profit_and_loss_statement(
         self,
         key,
-        from_date,
-        to_date,
+        periods,  # [from_date, to_date, column_name, division]
         title,
         description,
         accounting_method=0,
         footer=None,
         account_codes=False,
         exclude_zero_balances=True,
-        column_name=None,
-        division=None
     ):
         apiPath = "/profit-and-loss-statement"
 
@@ -184,6 +181,7 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
                         "division": division,
                         "columnName": column_name
                     }
+                    for from_date, to_date, division, column_name in periods
                 ],
                 "accountingMethod": accounting_method,
                 "footer": footer,
