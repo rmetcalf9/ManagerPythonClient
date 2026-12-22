@@ -155,6 +155,61 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
 
         return json.loads(response.text)
 
+    def update_profit_and_loss_statement(
+        self,
+        key,
+        from_date,
+        to_date,
+        title,
+        description,
+        accounting_method=0,
+        footer=None,
+        account_codes=False,
+        exclude_zero_balances=True,
+        column_name=None,
+        division=None
+    ):
+        apiPath = "/profit-and-loss-statement"
+
+        payload = {
+            "business": self.business_name,
+            "key": key,
+            "value": {
+                "title": title,
+                "description": description,
+                "periods": [
+                    {
+                        "fromDate": from_date,
+                        "toDate": to_date,
+                        "division": division,
+                        "columnName": column_name
+                    }
+                ],
+                "accountingMethod": accounting_method,
+                "footer": footer,
+                "accountCodes": account_codes,
+                "excludeZeroBalances": exclude_zero_balances
+            }
+        }
+
+        def injectHeadersFn(headers):
+            headers["Content-Type"] = "application/json"
+
+        response = self.sendPutRequest(
+            url=apiPath,
+            loginSession=None,
+            data=json.dumps(payload),
+            injectHeadersFn=injectHeadersFn
+        )
+
+        if response.status_code != 200:
+            raise Exception(
+                f"Error updating {apiPath} "
+                f"({response.status_code} - {response.text})"
+            )
+
+        return json.loads(response.text)
+
     def create_balance_sheet(
         self,
         periods,
@@ -215,6 +270,68 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
 
         return json.loads(response.text)
 
+    def update_balance_sheet(
+        self,
+        key,
+        periods,
+        title,
+        description,
+        accounting_method=0,
+        footer=None,
+        account_codes=False,
+        exclude_zero_balances=True,
+        rounding=0,
+        layout=0,
+        groups_to_collapse=None,
+        custom_theme=False,
+        custom_theme_id=None
+    ):
+        apiPath = "/balance-sheet"
+
+        payload = {
+            "business": self.business_name,
+            "key": key,
+            "value": {
+                "title": title,
+                "description": description,
+                "periods": [
+                    {
+                        "date": date,
+                        "division": division,
+                        "columnName": column_name
+                    }
+                    for date, division, column_name in periods
+                ],
+                "accountingMethod": accounting_method,
+                "rounding": rounding,
+                "layout": layout,
+                "groupsToCollapse": groups_to_collapse,
+                "footer": footer,
+                "accountCodes": account_codes,
+                "excludeZeroBalances": exclude_zero_balances,
+                "customTheme": custom_theme,
+                "customThemeId": custom_theme_id
+            }
+        }
+
+        def injectHeadersFn(headers):
+            headers["Content-Type"] = "application/json"
+
+        response = self.sendPutRequest(
+            url=apiPath,
+            loginSession=None,
+            data=json.dumps(payload),
+            injectHeadersFn=injectHeadersFn
+        )
+
+        if response.status_code != 200:
+            raise Exception(
+                f"Error updating {apiPath} "
+                f"({response.status_code} - {response.text})"
+            )
+
+        return json.loads(response.text)
+
     def create_trial_balance(
         self,
         periods,
@@ -263,6 +380,61 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
         if response.status_code != 200:
             raise Exception(
                 f"Error creating {apiPath} "
+                f"({response.status_code} - {response.text})"
+            )
+
+        return json.loads(response.text)
+
+    def update_trial_balance(
+        self,
+        key,
+        periods,
+        title,
+        description,
+        accounting_method=0,
+        account_codes=False,
+        exclude_zero_balances=False,
+        custom_theme=False,
+        custom_theme_id=None
+    ):
+        apiPath = "/trial-balance"
+
+        payload = {
+            "business": self.business_name,
+            "key": key,
+            "value": {
+                "title": title,
+                "description": description,
+                "periods": [
+                    {
+                        "fromDate": from_date,
+                        "toDate": to_date,
+                        "division": division,
+                        "columnName": column_name
+                    }
+                    for from_date, to_date, division, column_name in periods
+                ],
+                "accountingMethod": accounting_method,
+                "accountCodes": account_codes,
+                "excludeZeroBalances": exclude_zero_balances,
+                "customTheme": custom_theme,
+                "customThemeId": custom_theme_id
+            }
+        }
+
+        def injectHeadersFn(headers):
+            headers["Content-Type"] = "application/json"
+
+        response = self.sendPutRequest(
+            url=apiPath,
+            loginSession=None,
+            data=json.dumps(payload),
+            injectHeadersFn=injectHeadersFn
+        )
+
+        if response.status_code != 200:
+            raise Exception(
+                f"Error updating {apiPath} "
                 f"({response.status_code} - {response.text})"
             )
 
