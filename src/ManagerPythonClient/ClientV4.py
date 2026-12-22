@@ -169,6 +169,8 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
         groups_to_collapse=None
     ):
         apiPath = "/profit-and-loss-statement"
+        if not isinstance(periods, dict):
+            raise ValueError("periods must be a dict")
 
         payload = {
             "business": self.business_name,
@@ -178,12 +180,12 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
                 "description": description,
                 "periods": [
                     {
-                        "fromDate": from_date,
-                        "toDate": to_date,
-                        "division": division,
-                        "columnName": column_name
+                        "fromDate": period["fromDate"],
+                        "toDate": period["toDate"],
+                        "division": period.get("division"),
+                        "columnName": period.get("columnName")
                     }
-                    for from_date, to_date, division, column_name in periods
+                    for period in periods
                 ],
                 "accountingMethod": accounting_method,
                 "footer": footer,
