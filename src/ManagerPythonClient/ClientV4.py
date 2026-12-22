@@ -190,7 +190,7 @@ class ManagerClientV4(PythonAPIClientBase.APIClientBase):
                 "accountCodes": account_codes,
                 "excludeZeroBalances": exclude_zero_balances,
                 "rounding": rounding,
-                "groups_to_collapse": groups_to_collapse
+                "groupsToCollapse": groups_to_collapse
             }
         }
 
